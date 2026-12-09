@@ -19,7 +19,7 @@ public record LeaderboardsGetRequest
     public int? Limit { get; set; }
 
     /// <summary>
-    /// Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+    /// Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     /// </summary>
     [JsonIgnore]
     public string? Run { get; set; }

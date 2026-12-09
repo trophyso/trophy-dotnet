@@ -247,7 +247,7 @@ public partial class SettingsClient : ISettingsClient
     }
 
     /// <summary>
-    /// Get branding, experimentation, and aggregation settings.
+    /// Get branding, experimentation, aggregation and currency settings.
     /// </summary>
     /// <example><code>
     /// await client.Admin.Settings.GetAsync();
@@ -261,7 +261,7 @@ public partial class SettingsClient : ISettingsClient
     }
 
     /// <summary>
-    /// Update branding, experimentation, and aggregation settings.
+    /// Update branding, experimentation, aggregation and currency settings.
     /// </summary>
     /// <example><code>
     /// await client.Admin.Settings.UpdateAsync(
@@ -280,6 +280,7 @@ public partial class SettingsClient : ISettingsClient
     ///             UserActivationWindow = 14,
     ///         },
     ///         AggregationPeriod = AdminAggregationPeriod.Weekly,
+    ///         Currency = AdminCurrency.Usd,
     ///     }
     /// );
     /// </code></example>

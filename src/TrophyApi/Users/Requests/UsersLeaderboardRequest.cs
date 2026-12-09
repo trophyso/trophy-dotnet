@@ -7,7 +7,7 @@ namespace TrophyApi;
 public record UsersLeaderboardRequest
 {
     /// <summary>
-    /// Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+    /// Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     /// </summary>
     [JsonIgnore]
     public string? Run { get; set; }

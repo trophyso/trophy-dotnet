@@ -5,7 +5,7 @@ using TrophyApi.Core;
 namespace TrophyApi;
 
 /// <summary>
-/// The organization's branding, experimentation, and aggregation settings.
+/// The organization's branding, experimentation, aggregation and currency settings.
 /// </summary>
 [Serializable]
 public record AdminSettings : IJsonOnDeserialized
@@ -22,6 +22,9 @@ public record AdminSettings : IJsonOnDeserialized
 
     [JsonPropertyName("aggregationPeriod")]
     public required AdminAggregationPeriod AggregationPeriod { get; set; }
+
+    [JsonPropertyName("currency")]
+    public required AdminCurrency Currency { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

@@ -6,6 +6,8 @@ public partial interface IAdminClient
     public IAchievementsClient Achievements { get; }
     public IRewardsClient Rewards { get; }
     public IMetricsClient Metrics { get; }
+    public IPlansClient Plans { get; }
+    public ISubscriptionsClient Subscriptions { get; }
     public ILeaderboardsClient Leaderboards { get; }
     public IStreaksClient Streaks { get; }
     public ISettingsClient Settings { get; }

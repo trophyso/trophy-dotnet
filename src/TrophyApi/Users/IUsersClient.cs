@@ -161,6 +161,17 @@ public partial interface IUsersClient
     );
 
     /// <summary>
+    /// Mark an API activation objective as completed for a user.
+    /// </summary>
+    WithRawResponseTask<ObjectiveCompletionResponse> CompleteObjectiveAsync(
+        string id,
+        string key,
+        CompleteObjectiveRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Get a user's streak data.
     /// </summary>
     WithRawResponseTask<StreakResponse> StreakAsync(

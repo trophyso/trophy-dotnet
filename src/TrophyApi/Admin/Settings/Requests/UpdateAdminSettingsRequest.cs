@@ -16,6 +16,9 @@ public record UpdateAdminSettingsRequest
     [JsonPropertyName("aggregationPeriod")]
     public AdminAggregationPeriod? AggregationPeriod { get; set; }
 
+    [JsonPropertyName("currency")]
+    public AdminCurrency? Currency { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {
