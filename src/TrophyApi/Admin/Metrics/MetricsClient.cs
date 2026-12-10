@@ -753,6 +753,124 @@ public partial class MetricsClient : IMetricsClient
         }
     }
 
+    private async Task<WithRawResponse<SetMetricBaselinesResponse>> SetBaselinesAsyncCore(
+        SetMetricBaselinesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var _queryString = new TrophyApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
+        var _headers = await new TrophyApi.Core.HeadersBuilder.Builder()
+            .Add(_client.Options.Headers)
+            .Add(_client.Options.AdditionalHeaders)
+            .Add(options?.AdditionalHeaders)
+            .BuildAsync()
+            .ConfigureAwait(false);
+        var response = await _client
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    BaseUrl = _client.Options.Environment.Admin,
+                    Method = HttpMethod.Post,
+                    Path = "metrics/baselines",
+                    Body = request,
+                    QueryString = _queryString,
+                    Headers = _headers,
+                    ContentType = "application/json",
+                    Options = options,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        if (response.StatusCode is >= 200 and < 400)
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                var responseData = JsonUtils.Deserialize<SetMetricBaselinesResponse>(responseBody)!;
+                return new WithRawResponse<SetMetricBaselinesResponse>()
+                {
+                    Data = responseData,
+                    RawResponse = new TrophyApi.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new TrophyApiApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e,
+                    rawResponse: new TrophyApi.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    }
+                );
+            }
+        }
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 401:
+                        throw new UnauthorizedError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new TrophyApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                    case 422:
+                        throw new UnprocessableEntityError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new TrophyApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
+            throw new TrophyApiApiException(
+                $"Error with status code {response.StatusCode}",
+                response.StatusCode,
+                responseBody,
+                rawResponse: new TrophyApi.RawResponse()
+                {
+                    StatusCode = response.Raw.StatusCode,
+                    Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                    Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                }
+            );
+        }
+    }
+
     /// <summary>
     /// List metrics.
     /// </summary>
@@ -913,6 +1031,47 @@ public partial class MetricsClient : IMetricsClient
     {
         return new WithRawResponseTask<BatchEventsResponse>(
             BatchEventsAsyncCore(request, options, cancellationToken)
+        );
+    }
+
+    /// <summary>
+    /// Set historical metric totals for users from before tracking started in Trophy.
+    /// </summary>
+    /// <example><code>
+    /// await client.Admin.Metrics.SetBaselinesAsync(
+    ///     new SetMetricBaselinesRequest
+    ///     {
+    ///         Baselines = new List&lt;SetMetricBaselinesRequestBaselinesItem&gt;()
+    ///         {
+    ///             new SetMetricBaselinesRequestBaselinesItem
+    ///             {
+    ///                 User = new AdminUpsertedUser
+    ///                 {
+    ///                     Id = "user-123",
+    ///                     Email = "user@example.com",
+    ///                     Tz = "Europe/London",
+    ///                 },
+    ///                 MetricId = "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+    ///                 Value = 48000,
+    ///             },
+    ///             new SetMetricBaselinesRequestBaselinesItem
+    ///             {
+    ///                 User = new AdminUpsertedUser { Id = "user-456" },
+    ///                 MetricId = "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+    ///                 Value = 1200,
+    ///             },
+    ///         },
+    ///     }
+    /// );
+    /// </code></example>
+    public WithRawResponseTask<SetMetricBaselinesResponse> SetBaselinesAsync(
+        SetMetricBaselinesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return new WithRawResponseTask<SetMetricBaselinesResponse>(
+            SetBaselinesAsyncCore(request, options, cancellationToken)
         );
     }
 }

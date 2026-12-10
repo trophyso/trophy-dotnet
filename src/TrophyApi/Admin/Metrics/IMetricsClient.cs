@@ -57,4 +57,13 @@ public partial interface IMetricsClient
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Set historical metric totals for users from before tracking started in Trophy.
+    /// </summary>
+    WithRawResponseTask<SetMetricBaselinesResponse> SetBaselinesAsync(
+        SetMetricBaselinesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 }

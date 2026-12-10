@@ -33,6 +33,12 @@ public record AdminIssue : IJsonOnDeserialized
     public string? BoostId { get; set; }
 
     /// <summary>
+    /// The ID of the metric the issue relates to, when applicable.
+    /// </summary>
+    [JsonPropertyName("metricId")]
+    public string? MetricId { get; set; }
+
+    /// <summary>
     /// The zero-based index of the item the issue relates to, when no resource ID exists yet.
     /// </summary>
     [JsonPropertyName("index")]
