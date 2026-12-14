@@ -1060,6 +1060,17 @@ public partial class MetricsClient : IMetricsClient
     ///                 MetricId = "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
     ///                 Value = 1200,
     ///             },
+    ///             new SetMetricBaselinesRequestBaselinesItem
+    ///             {
+    ///                 User = new AdminUpsertedUser { Id = "user-456" },
+    ///                 MetricId = "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+    ///                 EventAttribute = new MetricBaselineEventAttribute
+    ///                 {
+    ///                     AttributeId = "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+    ///                     AttributeValue = "web",
+    ///                 },
+    ///                 Value = 800,
+    ///             },
     ///         },
     ///     }
     /// );

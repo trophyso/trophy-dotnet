@@ -27,13 +27,19 @@ public record MetricBaseline : IJsonOnDeserialized
     public required string MetricId { get; set; }
 
     /// <summary>
-    /// The baseline value set for this metric.
+    /// The event attribute value the baseline is for, or null for the metric's baseline.
+    /// </summary>
+    [JsonPropertyName("eventAttribute")]
+    public MetricBaselineEventAttribute? EventAttribute { get; set; }
+
+    /// <summary>
+    /// The baseline value set.
     /// </summary>
     [JsonPropertyName("value")]
     public required double Value { get; set; }
 
     /// <summary>
-    /// The user's lifetime total for this metric, including the baseline.
+    /// The user's lifetime total for this metric, or for the event attribute value, including the baseline.
     /// </summary>
     [JsonPropertyName("total")]
     public required double Total { get; set; }

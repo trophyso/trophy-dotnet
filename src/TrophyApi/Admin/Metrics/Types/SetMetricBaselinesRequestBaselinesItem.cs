@@ -25,7 +25,13 @@ public record SetMetricBaselinesRequestBaselinesItem : IJsonOnDeserialized
     public required string MetricId { get; set; }
 
     /// <summary>
-    /// The user's pre-Trophy total for this metric. Replaces any existing baseline.
+    /// An event attribute value. The baseline is then the user's pre-Trophy total for events with that value, and counts toward achievements filtered on it. Without it, the baseline is the user's total for the metric. Set both to count toward both.
+    /// </summary>
+    [JsonPropertyName("eventAttribute")]
+    public MetricBaselineEventAttribute? EventAttribute { get; set; }
+
+    /// <summary>
+    /// The user's pre-Trophy total for this metric, or for the event attribute value. Replaces any existing baseline for the same metric and event attribute value.
     /// </summary>
     [JsonPropertyName("value")]
     public required double Value { get; set; }

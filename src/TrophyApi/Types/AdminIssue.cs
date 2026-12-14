@@ -39,6 +39,12 @@ public record AdminIssue : IJsonOnDeserialized
     public string? MetricId { get; set; }
 
     /// <summary>
+    /// The event attribute value of the metric baseline the issue relates to, when applicable.
+    /// </summary>
+    [JsonPropertyName("eventAttribute")]
+    public MetricBaselineEventAttribute? EventAttribute { get; set; }
+
+    /// <summary>
     /// The zero-based index of the item the issue relates to, when no resource ID exists yet.
     /// </summary>
     [JsonPropertyName("index")]
