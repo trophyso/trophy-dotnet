@@ -56,6 +56,12 @@ public record AdminPlan : IJsonOnDeserialized
     [JsonPropertyName("worth")]
     public required double Worth { get; set; }
 
+    /// <summary>
+    /// Entitlement IDs attached to this plan.
+    /// </summary>
+    [JsonPropertyName("entitlementIds")]
+    public IEnumerable<string> EntitlementIds { get; set; } = new List<string>();
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

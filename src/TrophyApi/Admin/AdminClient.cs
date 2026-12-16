@@ -13,6 +13,7 @@ public partial class AdminClient : IAdminClient
         Achievements = new AchievementsClient(_client);
         Rewards = new RewardsClient(_client);
         Metrics = new MetricsClient(_client);
+        Entitlements = new EntitlementsClient(_client);
         Plans = new PlansClient(_client);
         Subscriptions = new SubscriptionsClient(_client);
         Leaderboards = new LeaderboardsClient(_client);
@@ -31,6 +32,8 @@ public partial class AdminClient : IAdminClient
     public IRewardsClient Rewards { get; }
 
     public IMetricsClient Metrics { get; }
+
+    public IEntitlementsClient Entitlements { get; }
 
     public IPlansClient Plans { get; }
 

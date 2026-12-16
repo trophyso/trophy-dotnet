@@ -50,6 +50,12 @@ public record UpdatePlanRequestItem : IJsonOnDeserialized
     [JsonPropertyName("worth")]
     public double? Worth { get; set; }
 
+    /// <summary>
+    /// Replaces the plan's attached entitlements with these entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.
+    /// </summary>
+    [JsonPropertyName("entitlementIds")]
+    public IEnumerable<string>? EntitlementIds { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

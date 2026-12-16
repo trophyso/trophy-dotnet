@@ -50,6 +50,12 @@ public record CreatePlanRequestItem : IJsonOnDeserialized
     [JsonPropertyName("worth")]
     public required double Worth { get; set; }
 
+    /// <summary>
+    /// Optional list of entitlement IDs to attach to this plan.
+    /// </summary>
+    [JsonPropertyName("entitlementIds")]
+    public IEnumerable<string>? EntitlementIds { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
