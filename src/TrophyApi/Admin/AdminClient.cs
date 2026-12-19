@@ -16,13 +16,13 @@ public partial class AdminClient : IAdminClient
         Entitlements = new EntitlementsClient(_client);
         Plans = new PlansClient(_client);
         Subscriptions = new SubscriptionsClient(_client);
+        Points = new PointsClient(_client);
         Leaderboards = new LeaderboardsClient(_client);
         Streaks = new StreaksClient(_client);
         Settings = new SettingsClient(_client);
         ApplicationApiKeys = new ApplicationApiKeysClient(_client);
         Environments = new EnvironmentsClient(_client);
         Tenants = new TenantsClient(_client);
-        Points = new TrophyApi.Admin.Points.PointsClient(_client);
     }
 
     public IAttributesClient Attributes { get; }
@@ -39,6 +39,8 @@ public partial class AdminClient : IAdminClient
 
     public ISubscriptionsClient Subscriptions { get; }
 
+    public IPointsClient Points { get; }
+
     public ILeaderboardsClient Leaderboards { get; }
 
     public IStreaksClient Streaks { get; }
@@ -50,6 +52,4 @@ public partial class AdminClient : IAdminClient
     public IEnvironmentsClient Environments { get; }
 
     public ITenantsClient Tenants { get; }
-
-    public Points.IPointsClient Points { get; }
 }

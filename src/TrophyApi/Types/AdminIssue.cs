@@ -45,6 +45,12 @@ public record AdminIssue : IJsonOnDeserialized
     public MetricBaselineEventAttribute? EventAttribute { get; set; }
 
     /// <summary>
+    /// The ID of the points system the issue relates to, when applicable.
+    /// </summary>
+    [JsonPropertyName("systemId")]
+    public string? SystemId { get; set; }
+
+    /// <summary>
     /// The zero-based index of the item the issue relates to, when no resource ID exists yet.
     /// </summary>
     [JsonPropertyName("index")]

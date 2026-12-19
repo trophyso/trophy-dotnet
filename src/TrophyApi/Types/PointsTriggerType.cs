@@ -23,6 +23,9 @@ public enum PointsTriggerType
 
     [EnumMember(Value = "reward")]
     Reward,
+
+    [EnumMember(Value = "adjustment")]
+    Adjustment,
 }
 
 internal class PointsTriggerTypeSerializer
@@ -39,6 +42,7 @@ internal class PointsTriggerTypeSerializer
         { "time", PointsTriggerType.Time },
         { "user_creation", PointsTriggerType.UserCreation },
         { "reward", PointsTriggerType.Reward },
+        { "adjustment", PointsTriggerType.Adjustment },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
@@ -52,6 +56,7 @@ internal class PointsTriggerTypeSerializer
         { PointsTriggerType.Time, "time" },
         { PointsTriggerType.UserCreation, "user_creation" },
         { PointsTriggerType.Reward, "reward" },
+        { PointsTriggerType.Adjustment, "adjustment" },
     };
 
     public override PointsTriggerType Read(
