@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Trophy</PackageId>
-    <Version>1.37.0</Version>
+    <Version>1.38.0</Version>
     <Authors>Trophy Labs, Inc</Authors>
     <Description>.NET SDK for Trophy, the 1:1 customer engagement platform for consumer web and mobile apps</Description>
     <PackageTags>trophy; api; sdk; customer-engagement; lifecycle-marketing; personalization; gamification</PackageTags>

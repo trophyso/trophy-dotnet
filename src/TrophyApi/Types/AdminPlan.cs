@@ -5,7 +5,7 @@ using TrophyApi.Core;
 namespace TrophyApi;
 
 /// <summary>
-/// A plan. Amounts are in your settings' `currency`.
+/// A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.
 /// </summary>
 [Serializable]
 public record AdminPlan : IJsonOnDeserialized
@@ -33,19 +33,19 @@ public record AdminPlan : IJsonOnDeserialized
     public required string Name { get; set; }
 
     /// <summary>
-    /// The price per billing period, or the one-time price of a lifetime plan.
+    /// The plan's usual price per billing period, or its one-time price when it has no interval.
     /// </summary>
     [JsonPropertyName("price")]
     public double? Price { get; set; }
 
     /// <summary>
-    /// How often the plan renews; `null` for a lifetime plan.
+    /// How often the usual price renews; `null` when it's one-time.
     /// </summary>
     [JsonPropertyName("interval")]
     public AdminPlanInterval? Interval { get; set; }
 
     /// <summary>
-    /// How many intervals make one billing period; `null` for a lifetime plan.
+    /// How many intervals make the usual price's billing period; `null` when it's one-time.
     /// </summary>
     [JsonPropertyName("intervalCount")]
     public int? IntervalCount { get; set; }

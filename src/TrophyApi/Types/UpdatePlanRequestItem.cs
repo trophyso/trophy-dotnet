@@ -33,7 +33,7 @@ public record UpdatePlanRequestItem : IJsonOnDeserialized
     public double? Price { get; set; }
 
     /// <summary>
-    /// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
+    /// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.
     /// </summary>
     [JsonPropertyName("interval")]
     public AdminPlanInterval? Interval { get; set; }

@@ -23,7 +23,7 @@ public partial interface ISubscriptionsClient
     );
 
     /// <summary>
-    /// Delete subscriptions by ID.
+    /// Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
     /// </summary>
     WithRawResponseTask<DeleteSubscriptionsResponse> DeleteAsync(
         SubscriptionsDeleteRequest request,

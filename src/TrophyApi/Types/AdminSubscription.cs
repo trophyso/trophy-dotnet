@@ -27,13 +27,19 @@ public record AdminSubscription : IJsonOnDeserialized
     public required string UserId { get; set; }
 
     /// <summary>
-    /// The subscription's key, unique per user.
+    /// The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.
     /// </summary>
     [JsonPropertyName("key")]
     public required string Key { get; set; }
 
     /// <summary>
-    /// The plan's key, or `null` if the plan was deleted.
+    /// Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.
+    /// </summary>
+    [JsonPropertyName("source")]
+    public required AdminSubscriptionSource Source { get; set; }
+
+    /// <summary>
+    /// The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.
     /// </summary>
     [JsonPropertyName("plan")]
     public string? Plan { get; set; }
