@@ -1181,10 +1181,11 @@ public partial class UsersClient : IUsersClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new TrophyApi.Core.QueryStringBuilder.Builder(capacity: 3)
+        var _queryString = new TrophyApi.Core.QueryStringBuilder.Builder(capacity: 4)
             .Add("aggregation", request.Aggregation)
             .Add("startDate", request.StartDate)
             .Add("endDate", request.EndDate)
+            .Add("eventAttributes", request.EventAttributes)
             .MergeAdditional(options?.AdditionalQueryParameters)
             .Build();
         var _headers = await new TrophyApi.Core.HeadersBuilder.Builder()
@@ -3540,6 +3541,7 @@ public partial class UsersClient : IUsersClient
     ///         Aggregation = UsersMetricEventSummaryRequestAggregation.Daily,
     ///         StartDate = "2024-01-01",
     ///         EndDate = "2024-01-31",
+    ///         EventAttributes = "source:mobile",
     ///     }
     /// );
     /// </code></example>

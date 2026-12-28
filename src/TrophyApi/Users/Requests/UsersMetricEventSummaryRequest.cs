@@ -24,6 +24,12 @@ public record UsersMetricEventSummaryRequest
     [JsonIgnore]
     public required string EndDate { get; set; }
 
+    /// <summary>
+    /// Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
+    /// </summary>
+    [JsonIgnore]
+    public string? EventAttributes { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

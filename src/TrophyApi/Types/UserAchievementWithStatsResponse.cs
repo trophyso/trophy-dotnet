@@ -18,6 +18,12 @@ public record UserAchievementWithStatsResponse : IJsonOnDeserialized
     public DateTime? AchievedAt { get; set; }
 
     /// <summary>
+    /// The user's current total for the metric, counting only events that match `eventAttributes` (only applicable if trigger = 'metric')
+    /// </summary>
+    [JsonPropertyName("currentMetricValue")]
+    public double? CurrentMetricValue { get; set; }
+
+    /// <summary>
     /// The number of users who have completed this achievement.
     /// </summary>
     [JsonPropertyName("completions")]
