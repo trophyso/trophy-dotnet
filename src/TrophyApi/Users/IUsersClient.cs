@@ -182,6 +182,15 @@ public partial interface IUsersClient
     );
 
     /// <summary>
+    /// Get a user's longest streak.
+    /// </summary>
+    WithRawResponseTask<PersonalBestStreakResponse> PersonalBestsStreakAsync(
+        string id,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Get a user's points for a specific points system.
     /// </summary>
     WithRawResponseTask<GetUserPointsResponse> PointsAsync(
