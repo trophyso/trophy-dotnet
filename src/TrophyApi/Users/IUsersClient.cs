@@ -1,7 +1,11 @@
+using TrophyApi.Users;
+
 namespace TrophyApi;
 
 public partial interface IUsersClient
 {
+    public IPersonalBestsClient PersonalBests { get; }
+
     /// <summary>
     /// Create a new user.
     /// </summary>
@@ -177,15 +181,6 @@ public partial interface IUsersClient
     WithRawResponseTask<StreakResponse> StreakAsync(
         string id,
         UsersStreakRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Get a user's longest streak.
-    /// </summary>
-    WithRawResponseTask<PersonalBestStreakResponse> PersonalBestsStreakAsync(
-        string id,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
