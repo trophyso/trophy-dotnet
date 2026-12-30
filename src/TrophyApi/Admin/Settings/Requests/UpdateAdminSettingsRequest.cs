@@ -7,9 +7,6 @@ namespace TrophyApi.Admin;
 [Serializable]
 public record UpdateAdminSettingsRequest
 {
-    [JsonPropertyName("branding")]
-    public UpdateAdminSettingsBranding? Branding { get; set; }
-
     [JsonPropertyName("experimentation")]
     public UpdateAdminSettingsExperimentation? Experimentation { get; set; }
 

@@ -4,18 +4,27 @@ using TrophyApi.Core;
 
 namespace TrophyApi;
 
+/// <summary>
+/// An image agents can show in emails.
+/// </summary>
 [Serializable]
-public record AdminSettingsBrandingAppIcon : IJsonOnDeserialized
+public record AdminAsset : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The URL of the app icon image.
+    /// The HTTPS URL of the image.
     /// </summary>
     [JsonPropertyName("url")]
     public required string Url { get; set; }
+
+    /// <summary>
+    /// What the image shows and when to use it.
+    /// </summary>
+    [JsonPropertyName("description")]
+    public required string Description { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

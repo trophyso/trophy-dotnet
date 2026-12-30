@@ -19,6 +19,7 @@ public partial class AdminClient : IAdminClient
         Points = new PointsClient(_client);
         Leaderboards = new LeaderboardsClient(_client);
         Streaks = new StreaksClient(_client);
+        BrandKit = new BrandKitClient(_client);
         Settings = new SettingsClient(_client);
         ApplicationApiKeys = new ApplicationApiKeysClient(_client);
         Environments = new EnvironmentsClient(_client);
@@ -44,6 +45,8 @@ public partial class AdminClient : IAdminClient
     public ILeaderboardsClient Leaderboards { get; }
 
     public IStreaksClient Streaks { get; }
+
+    public IBrandKitClient BrandKit { get; }
 
     public ISettingsClient Settings { get; }
 

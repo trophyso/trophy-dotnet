@@ -5,7 +5,7 @@ namespace TrophyApi.Admin;
 public partial interface ISettingsClient
 {
     /// <summary>
-    /// Get branding, experimentation, aggregation and currency settings.
+    /// Get experimentation, aggregation and currency settings.
     /// </summary>
     WithRawResponseTask<AdminSettings> GetAsync(
         RequestOptions? options = null,
@@ -13,7 +13,7 @@ public partial interface ISettingsClient
     );
 
     /// <summary>
-    /// Update branding, experimentation, aggregation and currency settings.
+    /// Update experimentation, aggregation and currency settings.
     /// </summary>
     WithRawResponseTask<AdminSettings> UpdateAsync(
         UpdateAdminSettingsRequest request,

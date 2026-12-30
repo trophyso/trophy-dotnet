@@ -247,7 +247,7 @@ public partial class SettingsClient : ISettingsClient
     }
 
     /// <summary>
-    /// Get branding, experimentation, aggregation and currency settings.
+    /// Get experimentation, aggregation and currency settings.
     /// </summary>
     /// <example><code>
     /// await client.Admin.Settings.GetAsync();
@@ -261,19 +261,12 @@ public partial class SettingsClient : ISettingsClient
     }
 
     /// <summary>
-    /// Update branding, experimentation, aggregation and currency settings.
+    /// Update experimentation, aggregation and currency settings.
     /// </summary>
     /// <example><code>
     /// await client.Admin.Settings.UpdateAsync(
     ///     new UpdateAdminSettingsRequest
     ///     {
-    ///         Branding = new UpdateAdminSettingsBranding
-    ///         {
-    ///             AppName = "Trophy",
-    ///             AppUrl = "https://app.example.com",
-    ///             BrandColor = "#1a2b3c",
-    ///             Logo = new UpdateAdminSettingsBrandingLogo { Url = "https://cdn.example.com/logo.png" },
-    ///         },
     ///         Experimentation = new UpdateAdminSettingsExperimentation
     ///         {
     ///             ControlRatio = 10,

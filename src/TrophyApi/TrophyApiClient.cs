@@ -35,7 +35,7 @@ public partial class TrophyApiClient : ITrophyApiClient
             new Dictionary<string, string>()
             {
                 { "X-API-KEY", apiKey ?? "" },
-                { "X-SDK-VERSION", sdkVersion ?? "1.41.0" },
+                { "X-SDK-VERSION", sdkVersion ?? "1.42.2" },
                 { "Tenant-ID", tenantId ?? "" },
             }
         );

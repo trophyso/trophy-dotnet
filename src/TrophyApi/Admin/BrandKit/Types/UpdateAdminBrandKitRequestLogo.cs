@@ -1,11 +1,12 @@
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
+using TrophyApi;
 using TrophyApi.Core;
 
-namespace TrophyApi;
+namespace TrophyApi.Admin;
 
 [Serializable]
-public record AdminSettingsBrandingLogo : IJsonOnDeserialized
+public record UpdateAdminBrandKitRequestLogo : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =

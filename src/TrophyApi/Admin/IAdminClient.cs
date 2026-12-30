@@ -12,6 +12,7 @@ public partial interface IAdminClient
     public IPointsClient Points { get; }
     public ILeaderboardsClient Leaderboards { get; }
     public IStreaksClient Streaks { get; }
+    public IBrandKitClient BrandKit { get; }
     public ISettingsClient Settings { get; }
     public IApplicationApiKeysClient ApplicationApiKeys { get; }
     public IEnvironmentsClient Environments { get; }

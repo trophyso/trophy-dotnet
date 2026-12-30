@@ -5,7 +5,7 @@ using TrophyApi.Core;
 namespace TrophyApi;
 
 [Serializable]
-public record UpdateAdminSettingsBrandingLogo : IJsonOnDeserialized
+public record AdminBrandKitLogo : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
